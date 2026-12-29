@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -20,7 +20,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e2b77b;outline-offset:3p
 .cover h1 span{color:var(--blue)}.cover-sub{color:var(--muted);max-width:520px;margin:12px auto 22px}
 .cover-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 19px;background:var(--black);color:white;font-weight:850;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px #122b4030}.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}.btn.blue{background:var(--blue)}
 .cover-note{font-size:10px;color:#71899a;margin-top:23px}
-.site{display:none}.site.visible{display:block}
+.site{display:block}
 header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:950}.brand img{width:43px;height:43px;object-fit:contain;border:1px solid var(--line);border-radius:10px}.brand small{display:block;color:var(--blue);font-size:9px;letter-spacing:1.8px}
 nav{display:flex;gap:18px;font-size:11px;font-weight:850;color:#536c7e}nav a:hover{color:var(--blue)}.navtools{display:flex;gap:7px}.lang,.menubtn{border:1px solid var(--line);background:white;border-radius:22px;padding:8px 12px;font-size:11px;font-weight:900;color:var(--navy)}.menubtn{display:none}
@@ -55,8 +55,8 @@ footer{padding:24px 0;color:#71899a;font-size:10px}.foot{display:flex;justify-co
     <h1>GUIYEKE BRAHIM JOSUÉ<br><span>GB JOSUÉ</span></h1>
     <p class="cover-sub" data-i18n="welcomeText">Audiovisuel · Photographie · Infographie · Création numérique</p>
     <div class="cover-actions">
-      <button class="btn light" id="coverLang">English</button>
-      <button class="btn blue" id="enter" data-i18n="enter">Entrer dans mon portfolio ↗</button>
+      <button type="button" class="btn light" id="coverLang">English</button>
+      <a class="btn blue" id="enter" href="#home" data-i18n="enter">Entrer dans mon portfolio ↗</a>
     </div>
     <div class="cover-note">ALPHA LIVE PRODUCTION · CAMEROUN 🇨🇲</div>
   </div>
@@ -117,4 +117,229 @@ footer{padding:24px 0;color:#71899a;font-size:10px}.foot{display:flex;justify-co
 
 <section class="content portfolio" id="portfolio"><div class="wrap">
   <div class="section-head reveal"><div><div class="eyebrow" data-i18n="selected">Sélection de travaux</div><h2 data-i18n="portfolioTitle">Portfolio créatif</h2></div><p data-i18n="portfolioIntro">Découvrez une sélection de photographies et de productions audiovisuelles.</p></div>
-  <div class="filters"><button class="filter active" data-filter="all" data-i18n="all">Tout voir</button><button class="filter" data-filter="photo" data-i18n="photos">Photographie</button><button class="filter 
+  <div class="filters"><button class="filter active" data-filter="all" data-i18n="all">Tout voir</button><button class="filter" data-filter="photo" data-i18n="photos">Photographie</button><button class="filter" data-filter="video" data-i18n="videos">Vidéos</button><button class="filter" data-filter="motion" data-i18n="motion">Motion design</button></div>
+
+  <div class="gallery-shell reveal" data-gallery="photos">
+    <div class="gallery-top"><h3 data-i18n="photoGallery">Galerie photographique</h3><div class="gallery-controls"><button class="round" id="photoPrev" aria-label="Photos précédentes">‹</button><button class="round" id="photoNext" aria-label="Photos suivantes">›</button></div></div>
+    <div class="photo-track" id="photoTrack">
+      <div class="photo-card"><img src="image1.jpg" alt="Photographie 1" loading="lazy"><span>Photographie 01</span></div>
+      <div class="photo-card"><img src="image2.jpg" alt="Photographie 2" loading="lazy"><span>Photographie 02</span></div>
+      <div class="photo-card"><img src="image3.jpg" alt="Photographie 3" loading="lazy"><span>Photographie 03</span></div>
+      <div class="photo-card"><img src="image4.jpg" alt="Photographie 4" loading="lazy"><span>Photographie 04</span></div>
+      <div class="photo-card"><img src="image5.jpg" alt="Photographie 5" loading="lazy"><span>Photographie 05</span></div>
+      <div class="photo-card"><img src="image6.jpg" alt="Photographie 6" loading="lazy"><span>Photographie 06</span></div>
+    </div>
+    <p class="video-hint" data-i18n="photoHint">Les photos défilent automatiquement. Utilisez les flèches, faites glisser horizontalement ou sélectionnez une photo pour l'agrandir.</p>
+  </div>
+
+  <div class="video-layout reveal" data-gallery="videos">
+    <div><div class="video-player"><video id="mainVideo" controls playsinline preload="metadata">
+      <source src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798551969/01.mp4" type="video/webm">Votre navigateur ne prend pas en charge la vidéo.
+    </video></div><p class="video-hint" data-i18n="videoHint">Sélectionnez une production dans la liste pour la visionner ici.</p></div>
+    <div class="video-list">
+      <button class="video-choice active" data-kind="video" data-title="Vidéo de production 01" data-src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798551969/01.mp4"><span class="video-thumb">▶</span><span>Vidéo de production 01</span></button>
+      <button class="video-choice" data-kind="video" data-title="Vidéo de production 02" data-src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798552272/02"><span class="video-thumb">▶</span><span>Vidéo de production 02</span></button>
+      <button class="video-choice" data-kind="video" data-title="Vidéo de production 03" data-src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798552369/03.mp4"><span class="video-thumb">▶</span><span>Vidéo de production 03</span></button>
+      <button class="video-choice" data-kind="motion" data-title="Motion design 01" data-src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798551969/01.mp4"><span class="video-thumb">✦</span><span>Motion design 01</span></button>
+      <button class="video-choice" data-kind="motion" data-title="Motion design 02" data-src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798552272/02"><span class="video-thumb">✦</span><span>Motion design 02</span></button>
+    </div>
+  </div>
+  <div class="projects-extra"><article class="extra-card"><h3 data-i18n="designWork">Design & infographie</h3><p data-i18n="designText">Affiches, visuels promotionnels, identité visuelle et supports de communication.</p></article><article class="extra-card"><h3 data-i18n="mediaWork">Médias & communication</h3><p data-i18n="mediaText">Reportages, interviews, contenus communautaires et productions pour les réseaux sociaux.</p></article></div>
+</div></section>
+
+<section class="content" id="contact"><div class="wrap"><div class="contactbox reveal">
+  <div class="eyebrow" style="color:#f2d4aa" data-i18n="contactLabel">Un projet en tête ?</div>
+  <h2 data-i18n="contactTitle">Faisons de votre idée une belle histoire.</h2>
+  <p data-i18n="contactDesc">Pour une collaboration, une prestation audiovisuelle, une création graphique ou un projet média, contactez-moi. Disponible au Cameroun et à distance.</p>
+  <div class="contactlinks"><a href="https://wa.me/237692450347" target="_blank" rel="noopener">WhatsApp · +237 692 450 347 ↗</a><a class="secondary" href="tel:+237653119229">Appeler · +237 653 119 229</a><a class="secondary" href="mailto:gbjosue27@gmail.com">gbjosue27@gmail.com</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot"><span><b>GB JOSUÉ</b> · ALPHA LIVE PRODUCTION</span><span>© <span id="year"></span> · <span data-i18n="rights">Tous droits réservés</span></span><span>CAMEROUN 🇨🇲</span></div>
+  <div class="legal"><b data-i18n="legalTitle">Mentions légales & droits d'auteur</b><br>
+    <span data-i18n="legalText">Ce site est le portfolio professionnel de Guiyeke Brahim Josué, connu sous le nom de GB Josué. Les textes, photographies, vidéos, créations graphiques, logos et autres contenus présentés sont protégés par les règles applicables en matière de propriété intellectuelle. Toute reproduction, modification, republication ou utilisation commerciale sans autorisation préalable de leur titulaire est interdite. Les demandes d'autorisation et de collaboration peuvent être adressées à gbjosue27@gmail.com. Les liens vers des plateformes tierces sont fournis à titre informatif ; leurs conditions d'utilisation restent applicables. Les coordonnées et informations publiées sont sous la responsabilité de l'éditeur du portfolio.</span>
+  </div>
+</div></footer>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Agrandissement de la photographie">
+  <button class="close" id="lbClose" aria-label="Fermer">×</button><button class="prev" id="lbPrev" aria-label="Photo précédente">‹</button><img id="lbImage" src="" alt=""><button class="next" id="lbNext" aria-label="Photo suivante">›</button>
+</div>
+
+<script>
+/* Traductions : toutes les commandes de langue utilisent cette fonction simple. */
+const translations = {
+fr: {
+welcomeKicker:"Bienvenue dans mon univers créatif",welcomeText:"Audiovisuel · Photographie · Infographie · Création numérique",enter:"Entrer dans mon portfolio ↗",
+home:"Accueil",about:"À propos",skills:"Compétences",experience:"Expérience",portfolio:"Portfolio",contact:"Contact",
+kicker:"Créateur audiovisuel & numérique",desc:"Je transforme les idées en images, en sons et en histoires. Créateur de contenus et passionné du numérique, je donne vie aux projets avec créativité et précision.",
+explore:"Explorer mon travail ↘",contactMe:"Me contacter",fields:"Domaines créatifs",languages:"Communication",based:"Basé au Cameroun",creative:"Créativité sans limite",
+aboutLabel:"Derrière la création",aboutTitle:"Qui est GB Josué ?",aboutIntro:"Un profil polyvalent au croisement de la technologie, de la communication et de la création audiovisuelle.",
+bio1:"Passionné par la création numérique, l'image, le son et la transmission du savoir, mon parcours associe les médias communautaires, l'enseignement de l'informatique et l'entrepreneuriat digital.",
+bio2:"À travers mes projets, je cherche à raconter des histoires, valoriser les talents locaux et rendre la communication visuelle plus professionnelle et accessible.",
+skillLabel:"Ce que je sais faire",skillTitle:"Compétences & savoir-faire",skillIntro:"Des compétences complémentaires pour accompagner un projet de l'idée à sa réalisation.",
+s1:"Ingénierie son",s1d:"Prise de son, réglage audio, sonorisation et appui technique en production.",s2:"Infographie & design",s2d:"Création graphique, affiches, identité visuelle et supports de communication.",
+s3:"Production audiovisuelle",s3d:"Captation, création de contenus, vidéo et narration visuelle.",s4:"Informatique & enseignement",s4d:"Initiation à l'informatique, accompagnement numérique et pédagogie.",
+s5:"Photographie",s5d:"Prise de vue événementielle, portraits et valorisation des moments.",s6:"Montage vidéo",s6d:"Assemblage, rythme, titrage et préparation de vidéos pour le web.",
+s7:"Médias & communication",s7d:"Animation de contenus, communication locale et diffusion digitale.",s8:"Travail en équipe",s8d:"Collaboration avec des équipes, communautés et partenaires.",
+journey:"Mon parcours",expTitle:"Expériences professionnelles",expIntro:"Des expériences dans les médias, l'éducation et la création de projets numériques.",
+e1:"Ingénieur son & infographe",e1d:"Radio Communautaire Échos du Montagne de Mokolo — appui à la production sonore, à l'infographie et aux contenus de communication.",
+e2:"Enseignant d'informatique",e2d:"Enseignement et accompagnement des apprenants en informatique.",e3:"Fondateur de Wambao TV",e3d:"Création d'une télévision locale diffusée sur les réseaux sociaux, dédiée à la valorisation des initiatives, talents et actualités locales.",
+e4:"Formation en informatique",e4d:"Formation en informatique et technologies de l'information, avec un intérêt particulier pour les outils numériques et la création visuelle.",
+selected:"Sélection de travaux",portfolioTitle:"Portfolio créatif",portfolioIntro:"Découvrez une sélection de photographies et de productions audiovisuelles.",
+all:"Tout voir",photos:"Photographie",videos:"Vidéos",motion:"Motion design",photoGallery:"Galerie photographique",
+photoHint:"Les photos défilent automatiquement. Utilisez les flèches, faites glisser horizontalement ou sélectionnez une photo pour l'agrandir.",
+videoHint:"Sélectionnez une production dans la liste pour la visionner ici.",designWork:"Design & infographie",designText:"Affiches, visuels promotionnels, identité visuelle et supports de communication.",
+mediaWork:"Médias & communication",mediaText:"Reportages, interviews, contenus communautaires et productions pour les réseaux sociaux.",
+contactLabel:"Un projet en tête ?",contactTitle:"Faisons de votre idée une belle histoire.",contactDesc:"Pour une collaboration, une prestation audiovisuelle, une création graphique ou un projet média, contactez-moi. Disponible au Cameroun et à distance.",
+rights:"Tous droits réservés",legalTitle:"Mentions légales & droits d'auteur",
+legalText:"Ce site est le portfolio professionnel de Guiyeke Brahim Josué, connu sous le nom de GB Josué. Les textes, photographies, vidéos, créations graphiques, logos et autres contenus présentés sont protégés par les règles applicables en matière de propriété intellectuelle. Toute reproduction, modification, republication ou utilisation commerciale sans autorisation préalable de leur titulaire est interdite. Les demandes d'autorisation et de collaboration peuvent être adressées à gbjosue27@gmail.com. Les liens vers des plateformes tierces sont fournis à titre informatif ; leurs conditions d'utilisation restent applicables. Les coordonnées et informations publiées sont sous la responsabilité de l'éditeur du portfolio."
+},
+en: {
+welcomeKicker:"Welcome to my creative world",welcomeText:"Audiovisual · Photography · Graphic design · Digital creation",enter:"Enter my portfolio ↗",
+home:"Home",about:"About",skills:"Skills",experience:"Experience",portfolio:"Portfolio",contact:"Contact",
+kicker:"Audiovisual & digital creator",desc:"I turn ideas into images, sound and stories. As a content creator and digital enthusiast, I bring projects to life with creativity and precision.",
+explore:"Explore my work ↘",contactMe:"Get in touch",fields:"Creative fields",languages:"Communication",based:"Based in Cameroon",creative:"Limitless creativity",
+aboutLabel:"Behind the creativity",aboutTitle:"Who is GB Josué?",aboutIntro:"A versatile profile at the crossroads of technology, communication and audiovisual creation.",
+bio1:"Passionate about digital creation, images, sound and sharing knowledge, my journey brings together community media, computer science teaching and digital entrepreneurship.",
+bio2:"Through my projects, I aim to tell stories, showcase local talent and make visual communication more professional and accessible.",
+skillLabel:"What I do",skillTitle:"Skills & expertise",skillIntro:"Complementary skills to support a project from its first idea to its final delivery.",
+s1:"Sound engineering",s1d:"Audio recording, sound setup, live sound and technical production support.",s2:"Graphic design",s2d:"Graphic creation, posters, visual identity and communication materials.",
+s3:"Audiovisual production",s3d:"Filming, content creation, video and visual storytelling.",s4:"IT & teaching",s4d:"Computer literacy, digital support and teaching.",
+s5:"Photography",s5d:"Event photography, portraits and capturing meaningful moments.",s6:"Video editing",s6d:"Editing, pacing, titles and preparing videos for the web.",
+s7:"Media & communication",s7d:"Content publishing, local communication and digital distribution.",s8:"Teamwork",s8d:"Working with teams, communities and partners.",
+journey:"My journey",expTitle:"Professional experience",expIntro:"Experience across media, education and digital project creation.",
+e1:"Sound engineer & graphic designer",e1d:"Échos du Montagne Community Radio, Mokolo — supporting audio production, graphic design and communication content.",
+e2:"Computer science teacher",e2d:"Teaching and supporting learners in computer science.",e3:"Founder of Wambao TV",e3d:"Created a local TV channel distributed on social media, highlighting local initiatives, talent and news.",
+e4:"Computer science training",e4d:"Training in computer science and information technology, with a special interest in digital tools and visual creation.",
+selected:"Selected work",portfolioTitle:"Creative portfolio",portfolioIntro:"Explore a selection of photographs and audiovisual productions.",
+all:"All work",photos:"Photography",videos:"Videos",motion:"Motion design",photoGallery:"Photography gallery",
+photoHint:"Photos scroll automatically. Use the arrows, swipe horizontally or select a photo to enlarge it.",
+videoHint:"Select a production from the list to watch it here.",designWork:"Design & graphic arts",designText:"Posters, promotional visuals, visual identity and communication materials.",
+mediaWork:"Media & communication",mediaText:"Reports, interviews, community content and social media productions.",
+contactLabel:"Have a project in mind?",contactTitle:"Let's turn your idea into a great story.",contactDesc:"For collaborations, audiovisual services, graphic design or media projects, get in touch. Available in Cameroon and remotely.",
+rights:"All rights reserved",legalTitle:"Legal notice & copyright",
+legalText:"This website is the professional portfolio of Guiyeke Brahim Josué, known as GB Josué. The texts, photographs, videos, graphic designs, logos and other content displayed are protected by applicable intellectual property rules. Reproduction, modification, republication or commercial use without prior permission from the rights holder is prohibited. Permission and collaboration requests may be sent to gbjosue27@gmail.com. Links to third-party platforms are provided for information; their own terms of use apply. Published contact details and information are the responsibility of the portfolio publisher."
+}
+};
+
+let currentLang = "fr";
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el) {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
+  });
+  const navButton = document.getElementById("lang");
+  const coverButton = document.getElementById("coverLang");
+  if (navButton) navButton.textContent = lang === "fr" ? "EN" : "FR";
+  if (coverButton) coverButton.textContent = lang === "fr" ? "English" : "Français";
+  try { localStorage.setItem("gb-lang", lang); } catch (err) {}
+}
+function toggleLanguage() { setLanguage(currentLang === "fr" ? "en" : "fr"); }
+
+/* Les boutons de langue sont liés directement à la fonction globale. */
+document.getElementById("coverLang").addEventListener("click", toggleLanguage);
+document.getElementById("lang").addEventListener("click", toggleLanguage);
+
+/* Menu mobile */
+document.getElementById("menu").addEventListener("click", function() {
+  document.getElementById("nav").classList.toggle("open");
+});
+document.querySelectorAll("#nav a").forEach(function(link) {
+  link.addEventListener("click", function() { document.getElementById("nav").classList.remove("open"); });
+});
+
+/* Année */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Défilement automatique de la galerie photo */
+const photoTrack = document.getElementById("photoTrack");
+let photoTimer;
+function startPhotoTimer() {
+  clearInterval(photoTimer);
+  photoTimer = setInterval(function() {
+    const maxScroll = photoTrack.scrollWidth - photoTrack.clientWidth;
+    if (maxScroll <= 0) return;
+    if (photoTrack.scrollLeft >= maxScroll - 10) photoTrack.scrollTo({left:0,behavior:"smooth"});
+    else photoTrack.scrollBy({left:photoTrack.clientWidth * 0.72,behavior:"smooth"});
+  }, 3500);
+}
+function stopPhotoTimer() { clearInterval(photoTimer); }
+document.getElementById("photoPrev").addEventListener("click", function(){photoTrack.scrollBy({left:-photoTrack.clientWidth*.75,behavior:"smooth"});});
+document.getElementById("photoNext").addEventListener("click", function(){photoTrack.scrollBy({left:photoTrack.clientWidth*.75,behavior:"smooth"});});
+photoTrack.addEventListener("mouseenter", stopPhotoTimer);
+photoTrack.addEventListener("mouseleave", startPhotoTimer);
+photoTrack.addEventListener("touchstart", stopPhotoTimer, {passive:true});
+photoTrack.addEventListener("touchend", startPhotoTimer, {passive:true});
+startPhotoTimer();
+
+/* Agrandissement et navigation des photographies */
+const photoImages = Array.from(document.querySelectorAll(".photo-card img"));
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lbImage");
+let selectedPhoto = 0;
+function openPhoto(index) {
+  selectedPhoto = (index + photoImages.length) % photoImages.length;
+  lightboxImage.src = photoImages[selectedPhoto].src;
+  lightboxImage.alt = photoImages[selectedPhoto].alt;
+  lightbox.classList.add("open");
+}
+photoImages.forEach(function(img,index){img.addEventListener("click",function(){openPhoto(index);});});
+document.getElementById("lbClose").addEventListener("click",function(){lightbox.classList.remove("open");});
+document.getElementById("lbPrev").addEventListener("click",function(){openPhoto(selectedPhoto-1);});
+document.getElementById("lbNext").addEventListener("click",function(){openPhoto(selectedPhoto+1);});
+lightbox.addEventListener("click",function(event){if(event.target===lightbox)lightbox.classList.remove("open");});
+document.addEventListener("keydown",function(event){
+  if(!lightbox.classList.contains("open"))return;
+  if(event.key==="Escape")lightbox.classList.remove("open");
+  if(event.key==="ArrowLeft")openPhoto(selectedPhoto-1);
+  if(event.key==="ArrowRight")openPhoto(selectedPhoto+1);
+});
+
+/* Sélection d'une vidéo : les URL Cloudinary originales sont conservées. */
+const player = document.getElementById("mainVideo");
+document.querySelectorAll(".video-choice").forEach(function(button){
+  button.addEventListener("click",function(){
+    document.querySelectorAll(".video-choice").forEach(function(item){item.classList.remove("active");});
+    button.classList.add("active");
+    player.pause();
+    player.src = button.getAttribute("data-src");
+    player.load();
+  });
+});
+
+/* Filtres des galeries */
+document.querySelectorAll(".filter").forEach(function(button){
+  button.addEventListener("click",function(){
+    document.querySelectorAll(".filter").forEach(function(item){item.classList.remove("active");});
+    button.classList.add("active");
+    const filter = button.getAttribute("data-filter");
+    document.querySelector('[data-gallery="photos"]').style.display = (filter==="all" || filter==="photo") ? "" : "none";
+    document.querySelector('[data-gallery="videos"]').style.display = (filter==="all" || filter==="video" || filter==="motion") ? "" : "none";
+    document.querySelectorAll(".video-choice").forEach(function(item){
+      item.style.display = (filter==="all" || item.getAttribute("data-kind")===filter) ? "" : "none";
+    });
+  });
+});
+
+/* Animations d'apparition ; le site reste lisible si cette API n'existe pas. */
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target);}
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(element){observer.observe(element);});
+} else {
+  document.querySelectorAll(".reveal").forEach(function(element){element.classList.add("show");});
+}
+
+/* Langue mémorisée, avec français par défaut. */
+try { if(localStorage.getItem("gb-lang")==="en") setLanguage("en"); } catch(err) {}
+</script>
+</body>
+</html>
+
