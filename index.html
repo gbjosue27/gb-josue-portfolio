@@ -1,240 +1,120 @@
 <!doctype html>
-<!--
-  GB JOSUÉ — ALPHA LIVE PRODUCTION
-  Portfolio statique, bilingue (français/anglais), sans framework ni dépendance externe.
-
-  PRISE EN MAIN
-  - Ouvrir index.html dans un navigateur moderne ou publier le dossier complet sur un
-    hébergement web statique.
-  - Conserver le dossier assets/images/ et les chemins relatifs des images.
-  - Remplacer les cartes de démonstration du portfolio par les médias réels.
-  - Vérifier les coordonnées, liens et textes avant toute mise en production.
-
-  CONFIGURATION / RESSOURCES
-
-  ORGANISATION DES MÉDIAS ATTENDUE
-  - logo.png
-  - portrait.jpg
-  - profil.jpg
-  - image1.jpg à image6.jpg
-  - https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798551969/01.mp4 à 03.mp4
-  - https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798551969/01.mp4 et 02.mp4
-  Les fichiers 01.mp4 et 02.mp4 sont donc à placer dans les deux dossiers vidéo
-  concernés si les deux catégories doivent disposer de leurs propres copies.
-  - Identité visuelle : variables CSS déclarées dans :root (couleurs et accent).
-  - Images attendues : logo.png, portrait.jpg et profil.jpg.
-  - Contacts : liens WhatsApp, téléphone et adresse e-mail dans #contact.
-  - Langues : dictionnaires T.fr et T.en dans le script.
-  - Aucune API, aucun serveur applicatif et aucun paquet tiers ne sont requis.
-    Le stockage local du navigateur est facultatif.
-
-  INTERFACES PUBLIQUES
-  - Navigation par ancres : #home, #about, #skills, #experience, #portfolio, #contact.
-  - Contrôle de langue : bouton #lang ; bascule entre fr et en.
-  - Menu mobile : bouton #menu qui ouvre/ferme nav#nav.
-  - Filtres du portfolio : boutons .filter avec data-filter (all, design, photo,
-    video ou media) et cartes .project avec data-cat correspondant.
-  - Contenu traduisible : tout élément portant data-k doit avoir une clé correspondante
-    dans chacun des dictionnaires de langue.
-
-  COMPORTEMENT ET LIMITES
-  - La langue choisie est mémorisée dans localStorage sous la clé "gb-lang" lorsque
-    le navigateur l'autorise ; en cas d'indisponibilité, le site reste utilisable.
-  - Les animations d'apparition reposent sur IntersectionObserver. Les préférences
-    prefers-reduced-motion sont respectées par la feuille de style.
-  - Les cartes du portfolio sont des emplacements éditoriaux, pas un téléverseur :
-    les images/vidéos doivent être ajoutées manuellement dans le HTML.
-  - Le formulaire de contact n'existe pas : les actions passent par WhatsApp,
-    le téléphone et le courrier électronique.
-  - Les textes et informations professionnelles sont du contenu à valider par le
-    propriétaire ; la documentation ne les certifie pas.
-
-  EXEMPLES DE PERSONNALISATION
-  - Ajouter une carte : dupliquer un article .project, définir data-cat, puis changer
-    son titre et son contenu média.
-  - Ajouter une traduction : ajouter la même clé à T.fr et T.en, puis l'utiliser
-    avec data-k="nomDeCle" dans le HTML.
-  - Changer la couleur principale : modifier --b dans :root.
-  - Changer un contact : modifier le href et le libellé du lien correspondant dans
-    la section #contact.
-
-  DÉCISIONS NON ÉVIDENTES
-  - setLang remplace le texte via textContent, pas innerHTML : les traductions sont
-    traitées comme du texte et ne peuvent pas injecter de balisage.
-  - Le changement de langue n'écrase pas les contenus sans clé valide ; cela évite
-    de vider accidentellement un élément lors d'une clé manquante.
-  - Les filtres masquent les cartes avec display plutôt que de les reconstruire :
-    leur ordre et leur contenu restent gérés directement dans le document.
-  - Chaque élément observé est désabonné après sa première apparition afin d'éviter
-    des observations répétées inutiles.
--->
-
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#477da8"><title>GB JOSUÉ — Alpha Light Production</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a9dcf7">
+<meta name="description" content="Portfolio professionnel de Guiyeke Brahim Josué, GB Josué — Alpha Live Production. Audiovisuel, photographie, infographie et création numérique.">
+<title>GB Josué — Alpha Live Production</title>
 <style>
-/*
- * STYLES ET RESPONSIVE DESIGN
- * Les règles sont volontairement regroupées dans ce fichier autonome.
- * :root centralise les couleurs ; les media queries adaptent les grilles et
- * la navigation aux écrans moyens, mobiles et très étroits.
- * prefers-reduced-motion neutralise les animations pour les personnes qui
- * demandent une réduction des mouvements.
- */
-:root{--b:#477da8;--d:#263c50;--p:#fbfcfd;--t:#263746;--m:#71808d;--l:#e5e9ed;--accent:#d5a66b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--p);color:var(--t);font:15px system-ui,Arial;overflow-x:hidden}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,calc(100% - 34px));margin:auto}
-header{position:fixed;z-index:9;top:0;width:100%;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--l)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:13px}.logo{width:44px;height:44px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--l)}.logo img{width:100%;height:100%;object-fit:contain}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--b)}nav{display:flex;gap:19px;font-size:11px;font-weight:800;color:#526981}nav a:hover{color:var(--b)}button{cursor:pointer;font:inherit}.lang,.menubtn{border:1px solid var(--l);background:#fff;color:var(--b);border-radius:20px;padding:9px 12px;font-size:11px;font-weight:900}.menubtn{display:none}
-.hero{padding:145px 0 75px;min-height:720px;background:radial-gradient(ellipse at 80% 25%,#edf1f4,transparent 38%),linear-gradient(130deg,#fff,#f7f8f9);position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:500px;height:500px;border:1px solid #b8daf7;border-radius:50%;right:-120px;top:120px;box-shadow:0 0 0 35px #d8edff55,0 0 0 75px #e6f4ff66;animation:spin 35s linear infinite}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative;z-index:1}.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid #e1e7ec;background:#ffffffbd;border-radius:30px;padding:9px 13px;color:var(--b);font-size:10px;letter-spacing:1.3px;font-weight:900;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#20b879;box-shadow:0 0 0 6px #20b87920;animation:pulse 1.7s infinite}h1{font-size:clamp(56px,8vw,100px);letter-spacing:-.075em;line-height:.9;margin:24px 0;font-weight:950}h1 .stroke{color:transparent;-webkit-text-stroke:1.5px var(--b)}h1 .blue{color:var(--b)}.desc{max-width:550px;color:var(--m);line-height:1.85;font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;background:var(--b);color:#fff;border-radius:11px;padding:14px 18px;font-size:11px;font-weight:900;box-shadow:0 10px 25px #477da82b;transition:.25s}.btn:hover{transform:translateY(-3px)}.btn.alt{background:#fff;color:var(--b);border:1px solid #e1e7ec;box-shadow:none}.stats{display:flex;gap:22px;margin-top:35px}.stats b{display:block;font-size:14px}.stats span{font-size:10px;color:var(--m)}.visual{height:440px;display:grid;place-items:center;position:relative}.orbit{position:absolute;width:390px;height:390px;border:1px solid #cbd6df;border-radius:50%;animation:spin 32s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--b);top:40px;left:55px;box-shadow:0 0 0 7px #477da81c}.orbit:after{top:auto;left:auto;right:50px;bottom:40px;background:#d5a66b}.portrait{width:280px;height:350px;border:8px solid #ffffffbb;border-radius:28px;background:linear-gradient(145deg,#e8eef2,#a9bfce 55%,#477da8);box-shadow:0 35px 80px #164d7d33;position:relative;overflow:hidden;transform:rotate(4deg);display:grid;place-items:center;color:white;font-size:105px;font-weight:950}.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.float{position:absolute;background:white;color:var(--d);padding:12px 14px;border-radius:12px;box-shadow:0 12px 35px #123b641c;font-size:10px;font-weight:900;animation:float 4s ease-in-out infinite}.f1{top:55px;left:0}.f2{bottom:60px;right:0;animation-delay:-2s}.f3{right:0;top:50px;background:var(--b);color:white}
-section{padding:85px 0;scroll-margin-top:75px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}.eyebrow{font-size:10px;letter-spacing:2.3px;color:var(--b);font-weight:900;text-transform:uppercase}h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.06em;line-height:1;margin:10px 0}.head p{max-width:420px;color:var(--m);font-size:12px;line-height:1.8}.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}.aboutpic{height:340px;border-radius:22px;background:linear-gradient(145deg,#e8eef2,#a9bfce,#477da8);display:grid;place-items:center;color:#fff;font-size:100px;font-weight:950;overflow:hidden;position:relative}.aboutpic img{position:absolute;width:100%;height:100%;object-fit:cover}.copy p{color:var(--m);font-size:13px;line-height:1.9}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{background:white;border:1px solid #e1e7ec;color:var(--b);border-radius:30px;padding:8px 11px;font-size:10px;font-weight:800}
-.dark{background:var(--d);color:white}.dark .head p{color:#afc5da}.dark .eyebrow{color:#d5b184}.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skill{border:1px solid #ffffff22;border-radius:15px;padding:20px;background:#ffffff08}.skill .ico{font-size:25px}.skill h3{font-size:14px}.skill p{font-size:11px;line-height:1.7;color:#afc5da}.timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px}.exp{background:white;border:1px solid var(--l);border-radius:15px;padding:22px;position:relative}.exp:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--b);border-radius:15px 0 0 15px}.exp small{color:var(--b);font-weight:900;letter-spacing:1.2px}.exp h3{font-size:16px;margin:9px 0 5px}.exp p{font-size:12px;line-height:1.7;color:var(--m);margin:0}
-.portfolio{background:#edf6ff}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid #e1e7ec;background:white;color:#5e7187;border-radius:30px;padding:9px 14px;font-size:10px;font-weight:850}.filter.active{background:var(--b);color:white}.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.project{background:white;border:1px solid var(--l);border-radius:16px;overflow:hidden;transition:.3s}.project:hover{transform:translateY(-5px);box-shadow:0 15px 35px #173e6414}.media{height:210px;background:linear-gradient(140deg,#e8eef2,#b4c7d4);display:grid;place-items:center;color:white;text-align:center;font-size:11px;font-weight:900;letter-spacing:1px;position:relative;overflow:hidden}.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.projectinfo{padding:15px}.projectinfo small{font-size:9px;color:var(--b);font-weight:900}.projectinfo h3{font-size:14px;margin:6px 0}.contactbox{padding:45px;border-radius:24px;background:linear-gradient(120deg,#0a3c72,#477da8 65%,#7397b2);color:white;position:relative;overflow:hidden}.contactbox h2{max-width:700px;font-size:clamp(38px,6vw,65px)}.contactbox p{max-width:550px;color:#e4eaf0;font-size:13px;line-height:1.8}.contactlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}.contactlinks a{background:white;color:var(--b);padding:12px 15px;border-radius:10px;font-size:11px;font-weight:900}.contactlinks .second{background:#ffffff1a;color:white;border:1px solid #ffffff55}footer{padding:25px 0;font-size:10px;color:#788ca2}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.show{opacity:1;transform:none}@keyframes float{50%{transform:translateY(-12px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 0 10px #20b87908}}
-@media(max-width:800px){.grid{grid-template-columns:1fr .8fr}.skills{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:repeat(2,1fr)}nav{gap:10px}}
-@media(max-width:650px){.wrap{width:calc(100% - 30px)}.nav{height:64px}.menubtn{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;background:white;padding:20px;flex-direction:column;align-items:start;border-bottom:1px solid var(--l)}nav.open{display:flex}.hero{padding:110px 0 55px;min-height:unset}.grid{grid-template-columns:1fr}.visual{height:340px}.orbit{width:295px;height:295px}.portrait{width:215px;height:270px;font-size:80px}.f1{top:35px}.f2{bottom:35px}.head{display:block}.head p{margin-top:12px}.about{grid-template-columns:1fr}.aboutpic{height:270px}.timeline{grid-template-columns:1fr}section{padding:65px 0}.contactbox{padding:28px 22px}.projects{grid-template-columns:1fr 1fr}.media{height:155px}.stats{gap:15px}.hero h1{font-size:60px}}
-@media(max-width:390px){.projects{grid-template-columns:1fr}.media{height:190px}.hero h1{font-size:54px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+:root{--sky:#a9dcf7;--sky2:#eaf7ff;--blue:#2878aa;--navy:#102b40;--ink:#172b3a;--muted:#63798a;--white:#fff;--line:#dcebf4;--black:#101820;--gold:#e2b77b;--shadow:0 18px 55px #17476818}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8fcff;color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img,video{max-width:100%}.wrap{width:min(1120px,calc(100% - 34px));margin:auto}
+button:focus-visible,a:focus-visible{outline:3px solid #e2b77b;outline-offset:3px}
+.cover{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:38px 16px;background:radial-gradient(circle at 12% 18%,#fff 0 7%,transparent 7.3%),radial-gradient(circle at 88% 78%,#fff 0 9%,transparent 9.3%),linear-gradient(135deg,#c4e9ff,#8ec9ef 55%,#dff4ff)}
+.cover:before,.cover:after{content:"";position:absolute;border:1px solid #ffffffa8;border-radius:50%;width:520px;height:520px;pointer-events:none}.cover:before{left:-250px;top:-250px;box-shadow:0 0 0 35px #ffffff35,0 0 0 75px #ffffff25}.cover:after{right:-270px;bottom:-320px;width:650px;height:650px;box-shadow:0 0 0 35px #ffffff35}
+.cover-card{width:min(760px,100%);position:relative;z-index:1;text-align:center;background:#ffffffd9;border:1px solid #ffffff;padding:38px 24px 34px;border-radius:30px;box-shadow:0 28px 90px #205b8026;backdrop-filter:blur(12px)}
+.cover-logo{width:62px;height:62px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:17px;padding:5px}
+.cover-photo{width:142px;height:142px;object-fit:cover;border-radius:50%;border:6px solid white;box-shadow:0 10px 35px #1e638b30;margin:18px auto 10px;display:block}
+.cover-kicker{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin:8px 0}
+.cover h1{font-size:clamp(31px,6vw,58px);line-height:1.05;letter-spacing:-2px;margin:8px 0;color:var(--navy)}
+.cover h1 span{color:var(--blue)}.cover-sub{color:var(--muted);max-width:520px;margin:12px auto 22px}
+.cover-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 19px;background:var(--black);color:white;font-weight:850;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px #122b4030}.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}.btn.blue{background:var(--blue)}
+.cover-note{font-size:10px;color:#71899a;margin-top:23px}
+.site{display:none}.site.visible{display:block}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:950}.brand img{width:43px;height:43px;object-fit:contain;border:1px solid var(--line);border-radius:10px}.brand small{display:block;color:var(--blue);font-size:9px;letter-spacing:1.8px}
+nav{display:flex;gap:18px;font-size:11px;font-weight:850;color:#536c7e}nav a:hover{color:var(--blue)}.navtools{display:flex;gap:7px}.lang,.menubtn{border:1px solid var(--line);background:white;border-radius:22px;padding:8px 12px;font-size:11px;font-weight:900;color:var(--navy)}.menubtn{display:none}
+.hero{padding:85px 0 75px;background:linear-gradient(135deg,#eaf7ff,#f9fdff 55%,#d9f0ff);overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #a9d8f4;border-radius:50%;right:-130px;top:40px;box-shadow:0 0 0 35px #b9e2fa30,0 0 0 75px #b9e2fa20}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:950}.hero h2{font-size:clamp(52px,8vw,92px);line-height:.91;letter-spacing:-.075em;margin:18px 0;color:var(--navy)}.hero h2 span{color:var(--blue)}.desc{max-width:570px;color:var(--muted);font-size:14px;line-height:1.9}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.stats{display:flex;gap:25px;margin-top:30px}.stats b{display:block;font-size:15px}.stats span{font-size:10px;color:var(--muted)}
+.hero-portrait{height:400px;display:grid;place-items:center;position:relative}.hero-portrait img{width:270px;height:340px;object-fit:cover;border:8px solid white;border-radius:28px;box-shadow:0 25px 70px #164d7d30;transform:rotate(3deg);position:relative;z-index:1}.float{position:absolute;background:white;padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);font-size:10px;font-weight:900;z-index:2}.f1{left:0;top:65px}.f2{right:0;bottom:65px;background:var(--navy);color:white}
+section.content{padding:78px 0;scroll-margin-top:70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(31px,5vw,50px);line-height:1.05;letter-spacing:-.055em;margin:8px 0}.section-head p{max-width:420px;color:var(--muted);font-size:12px}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}.aboutpic{height:340px;border-radius:22px;overflow:hidden;background:var(--sky);box-shadow:var(--shadow)}.aboutpic img{width:100%;height:100%;object-fit:cover}.copy p{font-size:13px;color:var(--muted);line-height:1.9}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{background:#eff8fe;border:1px solid var(--line);border-radius:30px;padding:7px 11px;font-size:10px;font-weight:850;color:var(--blue)}
+.dark{background:var(--navy);color:white}.dark .section-head p{color:#b8ccda}.dark .eyebrow{color:#f0c991}.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skill{padding:20px;border:1px solid #ffffff25;background:#ffffff09;border-radius:15px}.skill .ico{font-size:25px}.skill h3{font-size:14px}.skill p{font-size:11px;color:#b8ccda;line-height:1.7}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px}.exp{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;position:relative}.exp:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue);border-radius:15px 0 0 15px}.exp small{color:var(--blue);font-weight:900;letter-spacing:1px}.exp h3{font-size:16px;margin:8px 0}.exp p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.portfolio{background:#edf7fd}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:white;color:#5e7187;border-radius:30px;padding:9px 14px;font-size:10px;font-weight:900}.filter.active{background:var(--black);color:white}
+.gallery-shell{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}.gallery-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.gallery-top h3{margin:0;font-size:17px}.gallery-controls{display:flex;gap:7px}.round{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#f5fbff;color:var(--navy);font-size:19px;font-weight:900}.photo-track{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 12px;scrollbar-width:thin}.photo-card{flex:0 0 calc(33.333% - 9px);min-width:220px;scroll-snap-align:start;border-radius:15px;overflow:hidden;background:#e5f2fa;position:relative;cursor:zoom-in}.photo-card img{display:block;width:100%;height:230px;object-fit:cover;transition:transform .45s}.photo-card:hover img{transform:scale(1.04)}.photo-card span{display:block;padding:9px 12px;background:white;font-size:11px;font-weight:850}
+.video-layout{display:grid;grid-template-columns:1.45fr .75fr;gap:17px;margin-top:22px}.video-player{background:#0b1720;border-radius:18px;overflow:hidden;min-height:250px;display:flex;align-items:center;justify-content:center}.video-player video{width:100%;max-height:520px;display:block;background:#000}.video-list{display:grid;gap:9px;align-content:start}.video-choice{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);font-weight:850;font-size:12px}.video-choice.active{border-color:var(--blue);background:#eaf7ff}.video-thumb{width:58px;height:45px;border-radius:8px;background:linear-gradient(135deg,#9fd7f5,#1f567d);display:grid;place-items:center;color:white;font-size:20px;flex:none}.video-hint{font-size:11px;color:var(--muted);margin:9px 0 0}
+.projects-extra{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.extra-card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.extra-card h3{margin:0 0 5px;font-size:14px}.extra-card p{margin:0;color:var(--muted);font-size:11px}
+.contactbox{padding:42px;border-radius:24px;background:linear-gradient(120deg,#0b3656,#2878aa 70%,#8bc9ed);color:white;box-shadow:var(--shadow)}.contactbox h2{font-size:clamp(36px,6vw,62px);line-height:1.05;max-width:700px;margin:10px 0}.contactbox p{max-width:570px;color:#e4f2fb;font-size:13px}.contactlinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.contactlinks a{background:white;color:var(--navy);padding:12px 15px;border-radius:10px;font-size:11px;font-weight:900}.contactlinks a.secondary{background:#ffffff18;color:white;border:1px solid #ffffff66}
+footer{padding:24px 0;color:#71899a;font-size:10px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.legal{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);line-height:1.8}
+.lightbox{position:fixed;inset:0;background:#07131deF;z-index:50;display:none;align-items:center;justify-content:center;padding:22px}.lightbox.open{display:flex}.lightbox img{max-width:min(94vw,1100px);max-height:84vh;object-fit:contain;border-radius:10px}.lightbox button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:#ffffffeb;color:#102b40;font-size:23px}.lightbox .close{top:18px;right:18px}.lightbox .prev{left:18px}.lightbox .next{right:18px}
+.reveal{opacity:0;transform:translateY(18px);transition:.65s}.reveal.show{opacity:1;transform:none}
+@media(max-width:850px){.skills{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr .8fr}.video-layout{grid-template-columns:1fr}.video-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.wrap{width:calc(100% - 30px)}.nav{height:64px}.menubtn{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;padding:18px 22px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:start}nav.open{display:flex}.hero{padding:65px 0 45px}.hero-grid{grid-template-columns:1fr}.hero-portrait{height:310px}.hero-portrait img{width:215px;height:270px}.f1{top:25px}.f2{bottom:30px}.section-head{display:block}.about-grid{grid-template-columns:1fr}.aboutpic{height:270px}.timeline{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}section.content{padding:60px 0}.photo-card{flex-basis:78%;min-width:220px}.video-list{grid-template-columns:1fr 1fr}.contactbox{padding:28px 21px}.cover-card{padding:30px 17px}.cover-photo{width:125px;height:125px}}
+@media(max-width:390px){.skills,.video-list,.projects-extra{grid-template-columns:1fr}.stats{gap:14px}.brand{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- PAGE DE GARDE -->
+<section class="cover" id="welcome">
+  <div class="cover-card">
+    <img class="cover-logo" src="logo.png" alt="Logo GB Josué">
+    <img class="cover-photo" src="profil.jpg" alt="Photo de profil de Guiyeke Brahim Josué">
+    <div class="cover-kicker" data-i18n="welcomeKicker">Bienvenue dans mon univers créatif</div>
+    <h1>GUIYEKE BRAHIM JOSUÉ<br><span>GB JOSUÉ</span></h1>
+    <p class="cover-sub" data-i18n="welcomeText">Audiovisuel · Photographie · Infographie · Création numérique</p>
+    <div class="cover-actions">
+      <button class="btn light" id="coverLang">English</button>
+      <button class="btn blue" id="enter" data-i18n="enter">Entrer dans mon portfolio ↗</button>
+    </div>
+    <div class="cover-note">ALPHA LIVE PRODUCTION · CAMEROUN 🇨🇲</div>
+  </div>
+</section>
 
-/* Interaction motion: tactile press, animated tab underline and filter feedback */
-.btn,.lang,.menubtn,.filter,.contactlinks a,nav a{
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .22s ease,background-color .22s ease,color .22s ease,box-shadow .22s ease,border-color .22s ease;
-}
-.btn:active,.lang:active,.menubtn:active,.filter:active,.contactlinks a:active{
-  transform:scale(.94);
-}
-nav a{position:relative;padding:9px 0}
-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:1px;height:2px;border-radius:3px;background:var(--accent);transition:right .28s ease}
-nav a:hover:after,nav a:focus-visible:after{right:0}
-nav a:active{transform:translateY(2px);color:var(--b)}
-.filter{position:relative;overflow:hidden}
-.filter.active{box-shadow:0 5px 14px #477da826;transform:translateY(-2px)}
-.filter:active{transform:scale(.93)}
-.btn:focus-visible,.filter:focus-visible,.lang:focus-visible,nav a:focus-visible{outline:3px solid #d5a66b88;outline-offset:3px}
-@keyframes tabPop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-.filter.active{animation:tabPop .28s ease}
+<div class="site" id="site">
+<header><div class="wrap nav">
+  <a class="brand" href="#home"><img src="logo.png" alt="Logo Alpha Live Production"><span>GB JOSUÉ<small>ALPHA LIVE PRODUCTION</small></span></a>
+  <nav id="nav">
+    <a href="#home" data-i18n="home">Accueil</a><a href="#about" data-i18n="about">À propos</a><a href="#skills" data-i18n="skills">Compétences</a><a href="#experience" data-i18n="experience">Expérience</a><a href="#portfolio" data-i18n="portfolio">Portfolio</a><a href="#contact" data-i18n="contact">Contact</a>
+  </nav>
+  <div class="navtools"><button class="lang" id="lang">EN</button><button class="menubtn" id="menu" aria-label="Ouvrir le menu">☰</button></div>
+</div></header>
 
-/* Les interactions tactiles et les états focus renforcent le retour utilisateur. */
-</style></head><body>
-<!-- En-tête : marque, navigation par ancres et commandes langue/menu mobile. -->
-<header><div class="wrap nav"><a class="brand" href="#home"><span class="logo"><img src="logo.png" alt="Logo Alpha Light Production"></span><span>GB JOSUÉ<small>ALPHA LIVE PRODUCTION</small></span></a><nav id="nav"><a href="#home" data-k="home">Accueil</a><a href="#about" data-k="about">À propos</a><a href="#skills" data-k="skills">Compétences</a><a href="#experience" data-k="experience">Expérience</a><a href="#portfolio" data-k="portfolio">Portfolio</a><a href="#contact" data-k="contact">Contact</a></nav><div><button class="lang" id="lang">EN</button> <button class="menubtn" id="menu">☰</button></div></div></header>
-<!-- Sections principales : les identifiants correspondent aux liens de navigation. -->
 <main>
-<section class="hero" id="home"><div class="wrap grid"><div><div class="badge"><i class="dot"></i><span data-k="kicker">Créateur audiovisuel & numérique</span></div><h1>GB<br><span class="stroke">JOSUÉ</span><br><span class="blue" data-k="hero">CRÉE.</span></h1><p class="desc" data-k="desc">Je transforme les idées en images, en sons et en histoires. Ingénieur son, infographe, créateur de contenus et passionné du numérique, je donne vie aux projets avec créativité et précision.</p><div class="actions"><a class="btn" href="#portfolio" data-k="cta">Explorer mon portfolio ↗</a><a class="btn alt" href="#contact" data-k="contactme">Me contacter</a></div><div class="stats"><div><b>3+</b><span data-k="fields">Domaines créatifs</span></div><div><b>FR / EN</b><span data-k="languages">Communication</span></div><div><b>CM 🇨🇲</b><span data-k="based">Basé au Cameroun</span></div></div></div><div class="visual"><div class="orbit"></div><div class="portrait"><img src="portrait.jpg" alt="Portrait de GB Josué"></div><div class="float f1">✦ <span data-k="float1">Créativité sans limite</span></div><div class="float f2">🎬 AUDIOVISUEL</div><div class="float f3">✳ MOTION / DESIGN</div></div></div></section>
-<section id="about"><div class="wrap"><div class="head reveal"><div><div class="eyebrow" data-k="aboutlabel">Derrière la création</div><h2 data-k="abouttitle">Qui est GB Josué ?</h2></div><p data-k="aboutintro">Un profil polyvalent au croisement de la technologie, de la communication et de la création audiovisuelle.</p></div><div class="about"><div class="aboutpic reveal"><img src="profil.jpg" alt="Photo de profil de GB Josué"></div><div class="copy reveal"><h3>GUIYEKE BRAHIM JOSUE</h3><div class="eyebrow">Fondateur · Alpha Light Production</div><p data-k="bio1">Diplômé en informatique, je suis passionné par la création numérique, l'image, le son et la transmission du savoir. Mon parcours associe l'expérience des médias communautaires, l'enseignement de l'informatique et l'entrepreneuriat digital.</p><p data-k="bio2">À travers mes projets, je cherche à raconter des histoires, valoriser les talents locaux et rendre la communication visuelle plus professionnelle et accessible.</p><div class="chips"><span class="chip">Audiovisuel</span><span class="chip">Infographie</span><span class="chip">Ingénierie son</span><span class="chip">Informatique</span><span class="chip">Création de contenu</span><span class="chip">Formation</span></div></div></div></div></section>
-<section class="dark" id="skills"><div class="wrap"><div class="head reveal"><div><div class="eyebrow" data-k="skilllabel">Ce que je sais faire</div><h2 data-k="skilltitle">Compétences & savoir-faire</h2></div><p data-k="skillintro">Des compétences complémentaires pour accompagner un projet de l'idée à sa réalisation.</p></div><div class="skills">
-<div class="skill reveal"><div class="ico">🎚️</div><h3 data-k="s1">Ingénierie son</h3><p data-k="s1d">Prise de son, réglage audio, sonorisation et appui technique en production.</p></div>
-<div class="skill reveal"><div class="ico">🎨</div><h3 data-k="s2">Infographie & design</h3><p data-k="s2d">Création graphique, affiches, identité visuelle et supports de communication.</p></div>
-<div class="skill reveal"><div class="ico">🎥</div><h3 data-k="s3">Production audiovisuelle</h3><p data-k="s3d">Captation, création de contenus, vidéo et narration visuelle.</p></div>
-<div class="skill reveal"><div class="ico">💻</div><h3 data-k="s4">Informatique & enseignement</h3><p data-k="s4d">Initiation à l'informatique, accompagnement numérique et pédagogie.</p></div>
-<div class="skill reveal"><div class="ico">📷</div><h3 data-k="s5">Photographie</h3><p data-k="s5d">Prise de vue événementielle, portraits et valorisation des moments.</p></div>
-<div class="skill reveal"><div class="ico">✂️</div><h3 data-k="s6">Montage vidéo</h3><p data-k="s6d">Assemblage, rythme, titrage et préparation de vidéos pour le web.</p></div>
-<div class="skill reveal"><div class="ico">📡</div><h3 data-k="s7">Médias & communication</h3><p data-k="s7d">Animation de contenus, communication locale et diffusion digitale.</p></div>
-<div class="skill reveal"><div class="ico">🤝</div><h3 data-k="s8">Travail en équipe</h3><p data-k="s8d">Collaboration avec des équipes, communautés et partenaires.</p></div></div></div></section>
-<section id="experience"><div class="wrap"><div class="head reveal"><div><div class="eyebrow" data-k="explabel">Mon parcours</div><h2 data-k="exptitle">Expériences professionnelles</h2></div><p data-k="expintro">Des expériences dans les médias, l'éducation et la création de projets numériques.</p></div><div class="timeline">
-<article class="exp reveal"><small>AUDIOVISUEL · RADIO</small><h3 data-k="e1">Ingénieur son & infographe</h3><p data-k="e1d">Radio Communautaire Échos du Montagne de Mokolo — appui à la production sonore, à l'infographie et aux contenus de communication.</p></article>
-<article class="exp reveal"><small>ÉDUCATION · NUMÉRIQUE</small><h3 data-k="e2">Enseignant d'informatique</h3><p data-k="e2d">Lycée d'Ouzal — accompagnement des apprenants et transmission des connaissances en informatique.</p></article>
-<article class="exp reveal"><small>MÉDIA DIGITAL · ENTREPRENEURIAT</small><h3 data-k="e3">Fondateur de Wambao TV</h3><p data-k="e3d">Création d'une télévision locale diffusée sur TikTok, dédiée à la valorisation des initiatives, talents et actualités locales.</p></article>
-<article class="exp reveal"><small>FORMATION · INFORMATIQUE</small><h3 data-k="e4">Diplômé en informatique</h3><p data-k="e4d">Formation en informatique et technologies de l'information, avec un intérêt particulier pour les outils numériques et la création visuelle.</p></article></div></div></section>
-<!--
-  Portfolio : remplacer les contenus « AJOUTER... » par des images ou vidéos.
-  Les valeurs data-cat doivent correspondre aux data-filter des boutons.
--->
-<section class="portfolio" id="portfolio"><div class="wrap"><div class="head reveal"><div><div class="eyebrow" data-k="portlabel">Sélection de travaux</div><h2 data-k="porttitle">Portfolio créatif</h2></div><p data-k="portintro">Ajoute ici tes propres affiches, photos, vidéos, projets radio et productions. Les cartes sont des emplacements à personnaliser.</p></div><div class="filters"><button class="filter active" data-filter="all" data-k="all">Tout voir</button><button class="filter" data-filter="design" data-k="design">Design</button><button class="filter" data-filter="photo" data-k="photo">Photographie</button><button class="filter" data-filter="video" data-k="video">Vidéo</button><button class="filter" data-filter="motion" data-k="motion">Motion design</button><button class="filter" data-filter="media" data-k="media">Médias</button></div><!-- Les médias ci-dessous sont chargés depuis les dossiers assets indiqués. -->
-<div class="projects" id="projects">
-<article class="project reveal" data-cat="photo">
-<div class="media"><img src="image1.jpg" alt="Photographie 1" loading="lazy"></div>
-<div class="projectinfo"><small>PHOTOGRAPHIE</small><h3>Photographie 1</h3></div></article>
-<article class="project reveal" data-cat="photo">
-<div class="media"><img src="image2.jpg" alt="Photographie 2" loading="lazy"></div>
-<div class="projectinfo"><small>PHOTOGRAPHIE</small><h3>Photographie 2</h3></div></article>
-<article class="project reveal" data-cat="photo">
-<div class="media"><img src="image3.jpg" alt="Photographie 3" loading="lazy"></div>
-<div class="projectinfo"><small>PHOTOGRAPHIE</small><h3>Photographie 3</h3></div></article>
-<article class="project reveal" data-cat="photo">
-<div class="media"><img src="image4.jpg" alt="Photographie 4" loading="lazy"></div>
-<div class="projectinfo"><small>PHOTOGRAPHIE</small><h3>Photographie 4</h3></div></article>
-<article class="project reveal" data-cat="photo">
-<div class="media"><img src="image5.jpg" alt="Photographie 5" loading="lazy"></div>
-<div class="projectinfo"><small>PHOTOGRAPHIE</small><h3>Photographie 5</h3></div></article>
-<article class="project reveal" data-cat="photo">
-<div class="media"><img src="image6.jpg" alt="Photographie 6" loading="lazy"></div>
-<div class="projectinfo"><small>PHOTOGRAPHIE</small><h3>Photographie 6</h3></div></article>
-<article class="project reveal" data-cat="video">
-<div class="media"><video controls muted playsinline preload="metadata" aria-label="Vidéo de production 01">
-<source src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798551969/01.mp4" type="video/webm">Votre navigateur ne prend pas en charge la vidéo.</video></div>
-<div class="projectinfo"><small>PRODUCTION AUDIOVISUELLE</small><h3>Vidéo 01</h3></div></article>
-<article class="project reveal" data-cat="video">
-<div class="media"><video controls muted playsinline preload="metadata" aria-label="Vidéo de production 02">
-<source src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798552272/02" type="video/webm">Votre navigateur ne prend pas en charge la vidéo.</video></div>
-<div class="projectinfo"><small>PRODUCTION AUDIOVISUELLE</small><h3>Vidéo 02</h3></div></article>
-<article class="project reveal" data-cat="video">
-<div class="media"><video controls muted playsinline preload="metadata" aria-label="Vidéo de production 03">
-<source src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798552369/03.mp4" type="video/webm">Votre navigateur ne prend pas en charge la vidéo.</video></div>
-<div class="projectinfo"><small>PRODUCTION AUDIOVISUELLE</small><h3>Vidéo 03</h3></div></article>
-<article class="project reveal" data-cat="motion">
-<div class="media"><video controls muted playsinline preload="metadata" aria-label="Motion design 01">
-<source src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798551969/01.mp4" type="video/webm">Votre navigateur ne prend pas en charge la vidéo.</video></div>
-<div class="projectinfo"><small>MOTION DESIGN</small><h3>Motion design 01</h3></div></article>
-<article class="project reveal" data-cat="motion">
-<div class="media"><video controls muted playsinline preload="metadata" aria-label="Motion design 02">
-<source src="https://res.cloudinary.com/yvrnuux9/video/upload/f_webm,vc_vp9/v1798552272/02" type="video/webm">Votre navigateur ne prend pas en charge la vidéo.</video></div>
-<div class="projectinfo"><small>MOTION DESIGN</small><h3>Motion design 02</h3></div></article>
-<article class="project reveal" data-cat="design"><div class="media">AJOUTER UNE AFFICHE<br>DESIGN / INFOGRAPHIE</div><div class="projectinfo"><small>DESIGN · INFOGRAPHIE</small><h3 data-k="p1">Créations graphiques</h3></div></article>
-<article class="project reveal" data-cat="media"><div class="media">AJOUTER UN VISUEL<br>WAMBAO TV / RADIO</div><div class="projectinfo"><small>MÉDIAS · COMMUNICATION</small><h3 data-k="p4">Production média</h3></div></article>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div><div class="eyebrow" data-i18n="kicker">Créateur audiovisuel & numérique</div>
+    <h2>GB<br><span>JOSUÉ CRÉE.</span></h2>
+    <p class="desc" data-i18n="desc">Je transforme les idées en images, en sons et en histoires. Créateur de contenus et passionné du numérique, je donne vie aux projets avec créativité et précision.</p>
+    <div class="actions"><a class="btn" href="#portfolio" data-i18n="explore">Explorer mon travail ↘</a><a class="btn light" href="#contact" data-i18n="contactMe">Me contacter</a></div>
+    <div class="stats"><div><b>3+</b><span data-i18n="fields">Domaines créatifs</span></div><div><b>FR / EN</b><span data-i18n="languages">Communication</span></div><div><b>CM 🇨🇲</b><span data-i18n="based">Basé au Cameroun</span></div></div>
+  </div>
+  <div class="hero-portrait"><img src="portrait.jpg" alt="Portrait de GB Josué"><span class="float f1">✦ <span data-i18n="creative">Créativité sans limite</span></span><span class="float f2">🎬 AUDIOVISUEL · DESIGN</span></div>
+</div></section>
 
-<!-- Coordonnées publiques : mettre à jour les href si les contacts changent. -->
-<section id="contact"><div class="wrap"><div class="contactbox reveal"><div class="eyebrow" style="color:#e7cba6" data-k="contactlabel">Un projet en tête ?</div><h2 data-k="contacttitle">Faisons de votre idée une belle histoire.</h2><p data-k="contactdesc">Pour une collaboration, une prestation audiovisuelle, une création graphique ou un projet média, contactez-moi. Disponible au Cameroun et à distance.</p><div class="contactlinks"><a href="https://wa.me/237692450347" target="_blank" rel="noopener">WhatsApp · +237 692 450 347 ↗</a><a class="second" href="tel:+237653119229">Appeler · +237 653 119 229</a><a class="second" href="mailto:gbjosue27@gmail.com">gbjosue27@gmail.com</a></div></div></div></section>
-</main><footer><div class="wrap foot"><span><b>GB JOSUÉ</b> · ALPHA LIVE PRODUCTION</span><span>© <span id="year"></span> · Portfolio professionnel</span><span>CAMEROUN 🇨🇲</span></div></footer>
-<script>
-/*
- * LOGIQUE CLIENT
- * API interne exposée par le balisage :
- *   setLang("fr" | "en") : applique une langue et mémorise le choix si possible.
- * Les autres comportements sont déclenchés par les boutons et attributs data-*.
- */
+<section class="content" id="about"><div class="wrap">
+  <div class="section-head reveal"><div><div class="eyebrow" data-i18n="aboutLabel">Derrière la création</div><h2 data-i18n="aboutTitle">Qui est GB Josué ?</h2></div><p data-i18n="aboutIntro">Un profil polyvalent au croisement de la technologie, de la communication et de la création audiovisuelle.</p></div>
+  <div class="about-grid"><div class="aboutpic reveal"><img src="profil.jpg" alt="Photo de profil de GB Josué"></div><div class="copy reveal"><h3>GUIYEKE BRAHIM JOSUÉ</h3><div class="eyebrow">Fondateur · Alpha Live Production</div>
+    <p data-i18n="bio1">Passionné par la création numérique, l'image, le son et la transmission du savoir, mon parcours associe les médias communautaires, l'enseignement de l'informatique et l'entrepreneuriat digital.</p>
+    <p data-i18n="bio2">À travers mes projets, je cherche à raconter des histoires, valoriser les talents locaux et rendre la communication visuelle plus professionnelle et accessible.</p>
+    <div class="chips"><span class="chip">Audiovisuel</span><span class="chip">Infographie</span><span class="chip">Photographie</span><span class="chip">Montage vidéo</span><span class="chip">Informatique</span><span class="chip">Création de contenu</span></div>
+  </div></div>
+</div></section>
 
-/**
- * Dictionnaires de traduction.
- * Contrat : chaque clé utilisée par un attribut data-k doit être présente dans
- * T.fr et T.en. Les clés sont des identifiants stables, pas des libellés affichés.
- *
- * Exemple d'extension :
- *   T.fr.nouveauTitre = "Mon titre";
- *   T.en.nouveauTitre = "My title";
- *   // Dans le HTML : <h2 data-k="nouveauTitre">Mon titre</h2>
- */
-const T={
-fr:{home:"Accueil",about:"À propos",skills:"Compétences",experience:"Expérience",portfolio:"Portfolio",contact:"Contact",kicker:"Créateur audiovisuel & numérique",hero:"CRÉE.",desc:"Je transforme les idées en images, en sons et en histoires. Ingénieur son, infographe, créateur de contenus et passionné du numérique, je donne vie aux projets avec créativité et précision.",cta:"Explorer mon portfolio ↗",contactme:"Me contacter",fields:"Domaines créatifs",languages:"Communication",based:"Basé au Cameroun",float1:"Créativité sans limite",aboutlabel:"Derrière la création",abouttitle:"Qui est GB Josué ?",aboutintro:"Un profil polyvalent au croisement de la technologie, de la communication et de la création audiovisuelle.",bio1:"Diplômé en informatique, je suis passionné par la création numérique, l'image, le son et la transmission du savoir. Mon parcours associe l'expérience des médias communautaires, l'enseignement de l'informatique et l'entrepreneuriat digital.",bio2:"À travers mes projets, je cherche à raconter des histoires, valoriser les talents locaux et rendre la communication visuelle plus professionnelle et accessible.",skilllabel:"Ce que je sais faire",skilltitle:"Compétences & savoir-faire",skillintro:"Des compétences complémentaires pour accompagner un projet de l'idée à sa réalisation.",s1:"Ingénierie son",s1d:"Prise de son, réglage audio, sonorisation et appui technique en production.",s2:"Infographie & design",s2d:"Création graphique, affiches, identité visuelle et supports de communication.",s3:"Production audiovisuelle",s3d:"Captation, création de contenus, vidéo et narration visuelle.",s4:"Informatique & enseignement",s4d:"Initiation à l'informatique, accompagnement numérique et pédagogie.",s5:"Photographie",s5d:"Prise de vue événementielle, portraits et valorisation des moments.",s6:"Montage vidéo",s6d:"Assemblage, rythme, titrage et préparation de vidéos pour le web.",s7:"Médias & communication",s7d:"Animation de contenus, communication locale et diffusion digitale.",s8:"Travail en équipe",s8d:"Collaboration avec des équipes, communautés et partenaires.",explabel:"Mon parcours",exptitle:"Expériences professionnelles",expintro:"Des expériences dans les médias, l'éducation et la création de projets numériques.",e1:"Ingénieur son & infographe",e1d:"Radio Communautaire Échos du Montagne de Mokolo — appui à la production sonore, à l'infographie et aux contenus de communication.",e2:"Enseignant d'informatique",e2d:"Lycée d'Ouzal — accompagnement des apprenants et transmission des connaissances en informatique.",e3:"Fondateur de Wambao TV",e3d:"Création d'une télévision locale diffusée sur TikTok, dédiée à la valorisation des initiatives, talents et actualités locales.",e4:"Diplômé en informatique",e4d:"Formation en informatique et technologies de l'information, avec un intérêt particulier pour les outils numériques et la création visuelle.",portlabel:"Sélection de travaux",porttitle:"Portfolio créatif",portintro:"Ajoute ici tes propres affiches, photos, vidéos, projets radio et productions. Les cartes sont des emplacements à personnaliser.",all:"Tout voir",design:"Design",photo:"Photographie",video:"Vidéo",motion:"Motion design",media:"Médias",p1:"Créations graphiques",p2:"Instants & portraits",p3:"Histoires en mouvement",p4:"Production média",p5:"Reportage & documentaire",p6:"Identité & communication",contactlabel:"Un projet en tête ?",contacttitle:"Faisons de votre idée une belle histoire.",contactdesc:"Pour une collaboration, une prestation audiovisuelle, une création graphique ou un projet média, contactez-moi. Disponible au Cameroun et à distance."},
-en:{home:"Home",about:"About",skills:"Skills",experience:"Experience",portfolio:"Portfolio",contact:"Contact",kicker:"Audiovisual & digital creator",hero:"CREATES.",desc:"I turn ideas into images, sound and stories. As a sound engineer, graphic designer, content creator and digital enthusiast, I bring projects to life with creativity and precision.",cta:"Explore my portfolio ↗",contactme:"Get in touch",fields:"Creative fields",languages:"Communication",based:"Based in Cameroon",float1:"Limitless creativity",aboutlabel:"Behind the creativity",abouttitle:"Who is GB Josué?",aboutintro:"A versatile profile at the crossroads of technology, communication and audiovisual creation.",bio1:"A graduate in computer science, I am passionate about digital creation, images, sound and sharing knowledge. My journey combines community media experience, computer science teaching and digital entrepreneurship.",bio2:"Through my projects, I aim to tell stories, showcase local talent and make visual communication more professional and accessible.",skilllabel:"What I do",skilltitle:"Skills & expertise",skillintro:"Complementary skills to support a project from its first idea to its final delivery.",s1:"Sound engineering",s1d:"Audio recording, sound setup, live sound and technical production support.",s2:"Graphic design",s2d:"Graphic creation, posters, visual identity and communication materials.",s3:"Audiovisual production",s3d:"Filming, content creation, video and visual storytelling.",s4:"IT & teaching",s4d:"Computer literacy, digital support and teaching.",s5:"Photography",s5d:"Event photography, portraits and capturing meaningful moments.",s6:"Video editing",s6d:"Editing, pacing, titles and preparing videos for the web.",s7:"Media & communication",s7d:"Content publishing, local communication and digital distribution.",s8:"Teamwork",s8d:"Working with teams, communities and partners.",explabel:"My journey",exptitle:"Professional experience",expintro:"Experience across media, education and digital project creation.",e1:"Sound engineer & graphic designer",e1d:"Échos du Montagne Community Radio, Mokolo — supporting audio production, graphic design and communication content.",e2:"Computer science teacher",e2d:"Ouzal High School — supporting learners and teaching computer science.",e3:"Founder of Wambao TV",e3d:"Created a local TV channel distributed on TikTok, highlighting local initiatives, talent and news.",e4:"Computer science graduate",e4d:"Training in computer science and information technology, with a special interest in digital tools and visual creation.",portlabel:"Selected work",porttitle:"Creative portfolio",portintro:"Add your own posters, photos, videos, radio projects and productions here. These cards are placeholders to customize.",all:"All work",design:"Design",photo:"Photography",video:"Video",motion:"Motion design",media:"Media",p1:"Graphic design",p2:"Moments & portraits",p3:"Stories in motion",p4:"Media production",p5:"Reportage & documentary",p6:"Visual identity & communication",contactlabel:"Have a project in mind?",contacttitle:"Let's turn your idea into a great story.",contactdesc:"For collaborations, audiovisual services, graphic design or media projects, get in touch. Available in Cameroon and remotely."}
-};
-/* Langue active de la page ; le français est la valeur de repli. */
-let lang="fr";
+<section class="content dark" id="skills"><div class="wrap">
+  <div class="section-head reveal"><div><div class="eyebrow" data-i18n="skillLabel">Ce que je sais faire</div><h2 data-i18n="skillTitle">Compétences & savoir-faire</h2></div><p data-i18n="skillIntro">Des compétences complémentaires pour accompagner un projet de l'idée à sa réalisation.</p></div>
+  <div class="skills">
+    <article class="skill reveal"><div class="ico">🎚️</div><h3 data-i18n="s1">Ingénierie son</h3><p data-i18n="s1d">Prise de son, réglage audio, sonorisation et appui technique en production.</p></article>
+    <article class="skill reveal"><div class="ico">🎨</div><h3 data-i18n="s2">Infographie & design</h3><p data-i18n="s2d">Création graphique, affiches, identité visuelle et supports de communication.</p></article>
+    <article class="skill reveal"><div class="ico">🎥</div><h3 data-i18n="s3">Production audiovisuelle</h3><p data-i18n="s3d">Captation, création de contenus, vidéo et narration visuelle.</p></article>
+    <article class="skill reveal"><div class="ico">💻</div><h3 data-i18n="s4">Informatique & enseignement</h3><p data-i18n="s4d">Initiation à l'informatique, accompagnement numérique et pédagogie.</p></article>
+    <article class="skill reveal"><div class="ico">📷</div><h3 data-i18n="s5">Photographie</h3><p data-i18n="s5d">Prise de vue événementielle, portraits et valorisation des moments.</p></article>
+    <article class="skill reveal"><div class="ico">✂️</div><h3 data-i18n="s6">Montage vidéo</h3><p data-i18n="s6d">Assemblage, rythme, titrage et préparation de vidéos pour le web.</p></article>
+    <article class="skill reveal"><div class="ico">📡</div><h3 data-i18n="s7">Médias & communication</h3><p data-i18n="s7d">Animation de contenus, communication locale et diffusion digitale.</p></article>
+    <article class="skill reveal"><div class="ico">🤝</div><h3 data-i18n="s8">Travail en équipe</h3><p data-i18n="s8d">Collaboration avec des équipes, communautés et partenaires.</p></article>
+  </div>
+</div></section>
 
-/**
- * Applique les traductions d'une langue.
- * @param {"fr"|"en"} l Code de langue pris en charge.
- * @returns {void}
- * Exemple : setLang("en");
- *
- * Le choix est stocké de manière opportuniste : un navigateur qui bloque
- * localStorage ne doit pas empêcher la traduction de fonctionner.
- */
-function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll("[data-k]").forEach(e=>{let v=T[l][e.dataset.k];if(v)e.textContent=v});document.getElementById("lang").textContent=l==="fr"?"EN":"FR";try{localStorage.setItem("gb-lang",l)}catch(e){}}
-/* Le bouton de langue alterne entre les deux langues prises en charge. */
-document.getElementById("lang").onclick=()=>setLang(lang==="fr"?"en":"fr");
+<section class="content" id="experience"><div class="wrap">
+  <div class="section-head reveal"><div><div class="eyebrow" data-i18n="journey">Mon parcours</div><h2 data-i18n="expTitle">Expériences professionnelles</h2></div><p data-i18n="expIntro">Des expériences dans les médias, l'éducation et la création de projets numériques.</p></div>
+  <div class="timeline">
+    <article class="exp reveal"><small>AUDIOVISUEL · RADIO</small><h3 data-i18n="e1">Ingénieur son & infographe</h3><p data-i18n="e1d">Radio Communautaire Échos du Montagne de Mokolo — appui à la production sonore, à l'infographie et aux contenus de communication.</p></article>
+    <article class="exp reveal"><small>ÉDUCATION · NUMÉRIQUE</small><h3 data-i18n="e2">Enseignant d'informatique</h3><p data-i18n="e2d">Enseignement et accompagnement des apprenants en informatique.</p></article>
+    <article class="exp reveal"><small>MÉDIA DIGITAL · ENTREPRENEURIAT</small><h3 data-i18n="e3">Fondateur de Wambao TV</h3><p data-i18n="e3d">Création d'une télévision locale diffusée sur les réseaux sociaux, dédiée à la valorisation des initiatives, talents et actualités locales.</p></article>
+    <article class="exp reveal"><small>FORMATION · INFORMATIQUE</small><h3 data-i18n="e4">Formation en informatique</h3><p data-i18n="e4d">Formation en informatique et technologies de l'information, avec un intérêt particulier pour les outils numériques et la création visuelle.</p></article>
+  </div>
+</div></section>
 
-/* Le menu s'ouvre au clic ; choisir une destination le referme sur mobile. */
-document.getElementById("menu").onclick=()=>document.getElementById("nav").classList.toggle("open");
-document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>document.getElementById("nav").classList.remove("open"));
-
-/*
- * Filtrage du portfolio :
- * - data-filter="all" affiche toutes les cartes ;
- * - sinon, seules les cartes dont data-cat est identique restent visibles.
- * Exemple : un bouton data-filter="photo" affiche les articles data-cat="photo".
- */
-document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");let f=b.dataset.filter;document.querySelectorAll(".project").forEach(p=>p.style.display=f==="all"||p.dataset.cat===f?"":"none")});
-/*
- * Apparition progressive des blocs .reveal lorsqu'ils entrent dans la zone visible.
- * Chaque cible est désobservée après affichage : l'effet ne se rejoue pas au scroll.
- */
-let ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");ob.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(e=>ob.observe(e));/* Année automatique du pied de page et restauration facultative de la langue. */
-document.getElementById("year").textContent=new Date().getFullYear();
-try{if(localStorage.getItem("gb-lang")==="en")setLang("en")}catch(e){}
-</script></body></html>
+<section class="content portfolio" id="portfolio"><div class="wrap">
+  <div class="section-head reveal"><div><div class="eyebrow" data-i18n="selected">Sélection de travaux</div><h2 data-i18n="portfolioTitle">Portfolio créatif</h2></div><p data-i18n="portfolioIntro">Découvrez une sélection de photographies et de productions audiovisuelles.</p></div>
+  <div class="filters"><button class="filter active" data-filter="all" data-i18n="all">Tout voir</button><button class="filter" data-filter="photo" data-i18n="photos">Photographie</button><button class="filter 
